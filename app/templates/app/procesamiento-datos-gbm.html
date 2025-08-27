@@ -1,0 +1,160 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Procesamiento  {% endblock%}
+
+{% block content%}
+<main class="container mt-4">
+    
+    <div class="col-md-6 offset-md-3 mt-5 mb-4">
+
+
+        <div class="col-sm-12 mt-0 mb-0">
+            <a href="/seleccion-de-clasificador">
+                <button type="button" class="btn btn-primary btn-sm col-3 ">Regresar</button>  
+            </a>
+        </div>
+        
+        <section class="card card-body mt-0 mb-4">
+            <h1 class="text-center">Procesamiento de datos</h1>
+            <div class="mt-4">
+                <a> <strong>Nota 1.0:</strong> Para hacer el Procesamiento de datos por grupos, tener en cuenta los nombre de los grupos que se registraron en la base de datos.</a>
+            </div>
+
+            <div class="mt-1 mb-1">
+                <a> <strong>Nota 2.0:</strong> Los nombres de los grupos tienen que ir separados por una como y sin espacio, por ejemplo: aceton,amoniaco,etanol.</a>
+                
+            </div>
+
+            <div class="mt-1 mb-1">
+                <a> <strong>Nota 2.1:</strong> Para que funcionen correctamente la reducción de datos aplicando (LDA) mínimo tiene que elegir 3 nombres de grupos.</a>
+            </div>
+
+            <div class="mt-1 mb-1">
+                <a> <strong>Nota 2.2:</strong> Para que funcionen correctamente la reducción de datos aplicando (PCA o ICA o FA) mínimo tiene que elegir 2 nombres de grupos.</a>
+            </div>
+
+            <div class="mt-1 mb-1">
+                <a> <strong>Nota 3.0:</strong> Tener en cuenta que solamente se pueden trabajar un máximo de 10 grupos.</a>
+            </div>
+            
+
+            <div class="mt-1 mb-1">
+                <a> <strong>Nota 4.0:</strong> Es importante que todos los campos se llenen.</a>
+            </div>
+
+            
+            {% comment %} MENSAJE DE ERROR {% endcomment %}
+
+            {% if error %}
+                <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </symbol>
+                </svg>
+        
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+                    <div>
+                    {{error}}
+                    </div>
+                </div>
+            {% endif %}
+        
+        
+            {% comment %} method="POST"  {% endcomment %}
+            <form method="POST" enctype="multipart/form-data" class="row g-3">
+                {% csrf_token %}
+
+                    
+                    <hr>
+
+                    <div class="mb-3">
+                        <label for="Datos">Seleccione el tipo de extracción de parámetro:</label>
+                        <select name="opciones" id="lang" class="form-select" aria-label="Default select example">
+                            <option selected>Seleccione</option>
+                            
+                            <option value="2">Gmax-Gmin</option>
+                            <option value="3">Gf-Gi</option>      
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Datos">Seleccione el método de escala:</label>
+                        <select name="opciones2" id="lang" class="form-select" aria-label="Default select example">
+                            <option selected>Seleccione:</option>
+                            <option value="1">Ninguno</option>
+                            <option value="2">MinMaxScaler</option>
+                            <option value="3">Normalizer</option>      
+                            <option value="4">StandardScaler</option>
+                            <option value="5">RobustScaler</option>   
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="cc" class="form-label">Seleccione la reducción de datos:</label>
+                        <select name="reduccion_opcion" id="lang" class="form-select" aria-label="Default select example">
+                            <option selected>Seleccione:</option>
+                            <option value="pca">PCA</option>
+                            <option value="ica">ICA</option> 
+                            <option value="fa">FA</option>
+                            <option value="lda">LDA</option>
+                            <option value="none">none</option>        
+                        </select>                    
+                    </div>
+
+                    <div class="col-12">
+                        <label for="cc" class="form-label">Por favor ingrese los nombres de los grupos:</label>
+                        <input type="text" name="clasificacion" id="cc" class="form-control" required=""> 
+                    </div>
+
+                    <hr>
+                    <div class="mt-1 mb-1">
+                        <a> <strong>Nota 5.0:</strong> Defina los siguientes campos, para hacer el entrenamiento de forma numérica:</a>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label for="cc" class="form-label">Ingrese el test_size en un rango 0.1 a 1 (decimales):</label>
+                        <input type="number" step="any" name="test_size_num" id="cc" class="form-control" required=""> 
+                    
+                    </div>
+
+                    {% comment %} <div class="col-6">
+                        <label for="cc" class="form-label">Ingrese el random_state en un rango de 0 a 42 (enteros):</label>
+                        <input type="number" name="random_state_num" id="cc" class="form-control" required=""> 
+                    
+                    </div> {% endcomment %}
+
+                    <hr>
+                    
+                    <h1 class="text-center">Aprendizaje automático</h1>
+
+                    <div class="mt-3">
+                        <a><strong>1</strong> La configuracion esta por defecto <strong>(Light GBM):</strong></a>   
+                        <a href="https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.LGBMClassifier.html">Fuente</a>
+                    </div>
+
+                    <hr>
+                    <div class="col-md-12 text-center">
+                        <button class="btn btn-primary">
+                            analizar
+                        </button>
+                    </div>
+                                        
+            </form>
+        </section>
+    </div>
+
+    </div>
+
+    {% comment %} <form <form method="POST" class="row">
+        {% csrf_token %}
+     
+    </form> {% endcomment %}
+</main>
+
+{% endblock  %}
+
+
+
+
+

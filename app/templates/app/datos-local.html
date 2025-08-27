@@ -1,0 +1,275 @@
+{% extends 'app/base.html' %}
+{% load static %} 
+
+{% block title %}  Datos local  {% endblock%}
+
+
+{% block content%}
+
+
+<main class="container mt-4">
+    {% comment %} Mensajes de exito {% endcomment %}
+
+    {% if success  %}
+        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+            </symbol>
+        </svg>
+
+        <div class="alert alert-success d-flex align-items-center mt-5" role="alert">
+            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+            <div>
+            {{success}}
+            </div>
+        </div>
+    {% endif %}
+
+    {% comment %} Graficando los datos del paciente {% endcomment %}
+    {% if graph_g %}
+
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Grafica general</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ graph_g | safe}}" width="100%" height="600">   
+                        </div>
+                    
+                </div>           
+            </div>
+            <a href="/datos-local">
+                <button type="button" class="btn btn-primary btn-sm">Actualizar pagina</button>  
+            </a>
+        </section>
+
+
+
+
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Grafica de cada sensor</h1>
+        
+            {% comment %} GRIP LAYOUT {% endcomment %}
+            {% comment %} https://www.youtube.com/watch?v=k8ovx51cEBg {% endcomment %}
+            {% comment %} https://getbootstrap.com/docs/5.0/forms/layout/ {% endcomment %}
+            {% comment %} https://getbootstrap.com/docs/5.2/utilities/spacing/ {% endcomment %}
+
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <h1> SP-3</h1>
+                        <img src="data:image/png;base64, {{ graph1 | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> MQ-3</h1>
+                        <img src="data:image/png;base64, {{ graph2 | safe}}"  width="100%" height="300"> 
+                    </div>  
+                    
+                    <div class="col-sm text-center" >
+                        <h1> TGS 822</h1>
+                        <img src="data:image/png;base64, {{ graph3 | safe}}"  width="100%" height="300"> 
+                    </div>
+        
+                    <div class="col-sm text-center" >
+                        <h1> MQ-138</h1>
+                        <img src="data:image/png;base64, {{ graph4 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <h1> MQ-137</h1>
+                        <img src="data:image/png;base64, {{ graph5 | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> TGS 813</h1>
+                        <img src="data:image/png;base64, {{ graph6 | safe}}"  width="100%" height="300"> 
+                    </div>  
+                    
+                    <div class="col-sm text-center" >
+                        <h1> TGS 800</h1>
+                        <img src="data:image/png;base64, {{ graph7 | safe}}"  width="100%" height="300"> 
+                    </div>
+        
+                    <div class="col-sm text-center" >
+                        <h1> MQ-135</h1>
+                        <img src="data:image/png;base64, {{ graph8 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                </div>
+            
+            </div>
+        </section>
+
+    {% endif%}
+
+    {% comment %} -------------FICHA CLINICA------------------ {% endcomment %}
+
+    <div class="col-md-6 offset-md-3 mt-5 mb-4">
+        <section class="card card-body mb-4">
+
+            <h1 class="text-center">FICHA CLÍNICA</h1>
+            <div class="mt-4 mb-4">
+                <a> <strong>Anuncio importante:</strong> Este formulario solamente se usa. Cuando no encuentras el usuario en la lista de pacientes</a>
+            </div>
+            {% comment %} MENSAJE DE ERROR {% endcomment %}
+            {% if error %}
+                <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </symbol>
+                </svg>
+        
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+                    <div>
+                    {{error}}
+                    </div>
+                </div>
+            {% endif %}
+        
+        
+            {% comment %} method="POST"  {% endcomment %}
+            <form method="POST" enctype="multipart/form-data" class="row g-3">
+                {% csrf_token %}
+                    <div class="col-12">
+                        <label for="Motivo_de_Consulta" class="form-label">Motivo de Consulta:</label>
+                        <input type="text" class="form-control" name="consulta" id="Motivo_de_Consulta" required="" >
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Dianostico" class="form-label">Diagnóstico:</label>
+                        <input type="text" class="form-control" name="dianostico" id="Dianostico" required="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Tratamiento" class="form-label">Tratamiento:</label>
+                        <input type="text" class="form-control" name="tratamiento" id="Tratamiento" required="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Sesiones" class="form-label">Sesiones:</label>
+                        <input type="text" class="form-control" name="sesiones" id="Sesiones" required="">
+                    </div>
+
+                    <hr>
+                    
+                    <u>
+                        <h4><strong>ANTECEDENTES PERSONALES:</strong></h4>
+                    </u>
+
+                    <div class="col-4">
+                        <label for="Nombre" class="form-label">Nombre:</label>
+                        <input type="text" name="nombres" id="Nombre" class="form-control" placeholder="Escriba sus nombres" required=""> 
+                    </div>
+                    <div class="col-4">
+                        <label for="Apellido" class="form-label">Apellido:</label>
+                        <input type="text" name="apellidos" id="Apellido" class="form-control" placeholder="Escriba sus apellidos" required=""> 
+                   </div>
+
+                   <div class="col-4">
+                        <label for="cc" class="form-label">Numero de cedula:</label>
+                        <input type="number" name="cedula" id="cc" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                    </div>
+                    
+                    <div class="col-12">
+                        <label for="Direccion" class="form-label">Dirección</label>
+                        <input type="text" class="form-control" name="direccion" id="Direccion" placeholder="Ejemplo: carrera 7 # 6-78" required="">
+                    </div>
+
+                    <div class="col-6">
+                        <label for="Telefono" class="form-label">Teléfono de contacto:</label>
+                        <input type="number" name="telefono" id="Telefono" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email:</label>
+                        <input type="email" class="form-control" name="correo" id="Email" required="">
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <label for="Fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
+                        <input type="date" class="form-control" name="fecha_de_nacimiento" id="Fecha_nacimiento" required="">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="Edad" class="form-label">Edad:</label>
+                        <input type="number" name="edad" id="Edad" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="Genero" class="form-label">Género:</label>
+                        <input type="text" class="form-control" name="genero" id="Genero" placeholder="M o F" required="">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="Ocupacion" class="form-label">Ocupación/Oficio:</label>
+                        <input type="text" class="form-control" name="ocupacion" id="Ocupacion" required="">
+                    </div>
+                    
+                    <hr>
+
+                    <u>
+                        <h4><strong>ANTECEDENTES CLÍNICOS:</strong></h4>
+                    </u>
+
+                    <div class="col-12">
+                        <label for="Enfermedades" class="form-label">Enfermedades:</label>
+                        <input type="text" class="form-control" name="enfermedades" id="Enfermedades" required="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Medicamentos_que_toma_actualmente" class="form-label">Medicamentos que toma actualmente:</label>
+                        <input type="text" class="form-control" name="medicamentos" id="Medicamentos_que_toma_actualmente" required="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Antecedentes_cronicos" class="form-label">Antecedentes enfermedades crónicas:</label>
+                        <input type="text" class="form-control" name="cronicas" id="Antecedentes_cronicos" required="">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="Antecedentes_quirurgicos" class="form-label">Antecedentes quirúrgicos:</label>
+                        <input type="text" class="form-control" name="quirurgicos" id="Antecedentes_quirurgicos" required="">
+                    </div>
+
+                    {% comment %} <div class="col-12">
+                        <label for="Alergias" class="form-label">Alergias:</label>
+                        <input type="text" class="form-control" name="alergias" id="Alergias" required="">
+                    </div> {% endcomment %}
+
+                    <hr>
+                    <u>
+                        <h4><strong>CARGAR DATOS FORMATO CSV:</strong></h4>
+                    </u>
+
+                    <div class="mb-3">
+                        <label for="Datos">Datos locales:</label>
+                        <input type="file" name="datos" id="Datos" class="form-control" required="" accept=".csv"> 
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="Diagnostico">Diagnóstico:</label>
+                        <input type="text" class="form-control" name="opciones" id="Antecedentes_quirurgicos" required="">   
+                    </div>
+
+                    <div class="col-md-12 text-center">
+                        <button class="btn btn-primary">
+                            Upload
+                        </button>
+                    </div>
+                                        
+            </form>
+        </section>
+    </div>
+</main>
+
+
+{% endblock  %}

@@ -1,0 +1,76 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django File Upload</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+        * {
+            font-family: "Roboto";
+        }
+
+        body {
+            background-color: #F5F5F5;
+        }
+
+        form {
+            background-color: #FFFFFF;
+            padding: 25px;
+        }
+
+        table {
+            width: 100%; 
+            text-align: center;
+            margin-top: 25px;
+            padding: 25px;
+            background-color: #FFFFFF;
+        }
+
+        table tr td {
+            padding-top: 15px;            
+        }
+    </style>
+</head>
+<body>
+    <form  method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <p>Nombre: <input type="text" name="nombres" placeholder="Escriba sus nombres" required=""></p>
+        <p>Apellido: <input type="text" name="apellidos" placeholder="Escriba sus apellidos" required=""></p>
+        <p>Numero de cedula: <input type="number" name="cedula" min="1" pattern="^[0-9]+" required=""></p>       
+        <p>Datos locales: <input type="file" name="datos" required="" accept=".csv"></p> 
+    
+        <input type="submit" value="Upload">
+    </form>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Cedula</th>
+            <th>Datos</th>
+            <th>Descripción</th>
+    
+        </tr>
+    
+        {% for form in forms %}
+            <tr>
+                <td>{{ form.id }}</td>
+                <td>{{ form.nombres }}</td>
+                <td>{{ form.apellidos }}</td>
+                <td>{{ form.cedula }}</td>
+                <td>
+                    <a href="{{form.datos.url}}" dowload> {{form.nombres}}</a>
+                    
+                </td>
+                <td>{{ form.descripcion }}</td>
+            </tr>
+        {% endfor %}
+        
+    </table>
+</body>
+</html>

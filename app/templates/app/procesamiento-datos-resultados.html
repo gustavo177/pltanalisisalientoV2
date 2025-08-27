@@ -1,0 +1,790 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Procesamiento Resultados {% endblock%}
+
+{% block content%}
+
+{% comment %} TODO ESTO SE VA A DIRIGIR A UNA PAGINA LLAMADA RESULTADOS DEL PROCESAMIENTO {% endcomment %}
+
+
+{% comment %} Graficando los datos del paciente {% endcomment %}
+{% comment %} {% if graph_g %} {% endcomment %}
+
+
+<main class="container mt-4">
+
+    {% if success  %}
+        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+            </symbol>
+        </svg>
+
+        <div class="alert alert-success d-flex align-items-center mt-3" role="alert">
+            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+            <div>
+            {{success}}
+            </div>
+        </div>
+    {% endif %}
+
+    <div class=" container col-sm-12 mt-1 mb-0">
+        <a href="/seleccion-de-clasificador">
+            <button type="button" class="btn btn-primary btn-sm col-3 ">Regresar a procesamiento de datos</button>  
+        </a>
+    </div>
+    <div class=" container col-sm-12 mt-0 mb-0">
+        
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Matriz ({{tipo_matriz_g}})</h1>
+                
+                <div class="row">
+                    
+                    <div class="col-sm text-center" >
+                        {{df_en_tabla_g | safe}}
+                    </div>
+                                                                           
+                </div>        
+        </section>
+
+        {% if tipo_matriz_r %}
+            <section class="card card-body mb-4">
+                <h1 class="display-1 text-center">Matriz ({{tipo_matriz_r}})</h1>
+                    
+                    <div class="row">
+                        
+                        <div class="col-sm text-center" >
+                            {{df_en_tabla_r | safe}}
+                        </div>
+                                                                            
+                    </div>        
+            </section>
+        {% endif %}
+
+        <section class="card card-body mb-4">
+            
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <h1 class="display-1 text-center">Gráfica ({{tipo_matriz_g}})</h1>
+                            <img src="data:image1/png;base64, {{ graph_g_11 | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>    
+                
+                {% if graph_g_22 %}
+                    <div class="col-sm text-center" > 
+                        <div style="text-align: center !important;">
+                            <h1 class="display-1 text-center">Gráfica ({{tipo_matriz_r}})</h1>
+                            <img src="data:image1/png;base64, {{ graph_g_22 | safe}}" width="80%" height="100%">   
+                        </div>
+                    </div> 
+                {% endif %}
+                
+                   
+            </div>
+        </section>
+
+        {% if df_nombre_clases %}
+            <section class="card card-body mb-4">
+                <h1 class="display-1 text-center">Nombres de las clases</h1>
+                    
+                    <div class="row">
+                        
+                        <div class="col-sm text-center" >
+                            {{df_nombre_clases | safe}}
+                        </div>
+                                                                            
+                    </div>        
+            </section>
+        {% endif %}
+
+        {% comment %} La matriz de correlacion consume mucho recurso en produccion {% endcomment %}
+        {% comment %} <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Matriz de correlación de Pearson</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ graph9 | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+            
+        </section> {% endcomment %}
+
+        <section class="card card-body mb-4">
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_diagnosis | safe}}" width="60%" height="40%">   
+                        </div>
+                    
+                </div>           
+            </div>
+            {% comment %} <p class="text-center">Total número de diagnosticado {{d_shape}} los cuales tenemos {{d_ccr}} pacientes con CCR y pacientes Sanos son {{d_sanos}}. Como se puede visualizar en la gráfica</p> {% endcomment %}
+            
+        </section>
+
+        {% comment %} de aqui para abajo barrar {% endcomment %}
+
+        {% if gr_pca %}
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Gráfica PCA</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_pca | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+        </section>
+        {% endif %}
+
+        {% if gr_ica %}
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Gráfica ICA</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_ica | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+        </section>
+        {% endif %}
+
+        {% if gr_fa %}
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Gráfica FA</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_fa | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+        </section>
+        {% endif %}
+
+        {% if gr_lda %}
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Gráfica LDA</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_lda | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+        </section>
+        {% endif %}
+        {% comment %} ********************************* {% endcomment %}
+
+
+        {% if gr_reduccion %}
+        <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Gráfica</h1>
+
+            <div class="row">
+                <div class="col-sm text-center" > 
+                    
+                        <div style="text-align: center !important;">
+                            <img src="data:image1/png;base64, {{ gr_reduccion | safe}}" width="80%" height="100%">   
+                        </div>
+                    
+                </div>           
+            </div>
+        </section>
+        {% endif %}
+
+
+
+        {% if gr_matriz_de_confusion_lr %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">Logisic Regression</h1>
+
+                {% comment %} GRIP LAYOUT {% endcomment %}
+                {% comment %} https://www.youtube.com/watch?v=k8ovx51cEBg {% endcomment %}
+                {% comment %} https://getbootstrap.com/docs/5.0/forms/layout/ {% endcomment %}
+                {% comment %} https://getbootstrap.com/docs/5.2/utilities/spacing/ {% endcomment %}
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_lr | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_lr | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de Regresión Logistica es: {{precision_regresion_logistica}}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_LOOCV}}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_lr | safe}}
+                        </div> 
+                    </div>
+                </div>
+            
+            </section> 
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_knn %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">KNN</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_knn | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_knn | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de KNeighborsClassifier es: {{precision_knn}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_knn_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_knn | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section> 
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_tree %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">TREE</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_tree | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_tree | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de DecisionTreeClassifier es: {{precision_tree}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_tree_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_tree | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section> 
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_svc %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">SVC</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_svc | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_svc | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de SVC es: {{precision_svc}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_svc_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_svc | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_random_forest %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">Random Forest</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_random_forest | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_random_forest | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de Random Forest es: {{precision_random_forest}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_random_forest_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_random_forest | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_naive_bayes %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">Naive Bayes</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_naive_bayes | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_naive_bayes | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de Naive Bayes es: {{precision_naive_bayes}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_naive_bayes_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_naive_bayes | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_gradient_boosting %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">Gradient Boosting</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_gradient_boosting | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_gradient_boosting | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de Gradient Boosting es: {{precision_gradient_boosting}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_gradient_boosting_LOOCV}}</p>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_gradient_boosting | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+
+        {% if gr_matriz_de_confusion_sgd %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">Stochastic Gradient Decent</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_sgd | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_sgd | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de Stochastic Gradient Decent es: {{precision_sgd}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_sgd_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_sgd | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+
+        {% if gr_matriz_de_confusion_ad %}
+            <section class="card card-body mb-0">
+                <h1 class="display-1 text-center">AdaBoost</h1>
+
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <img src="data:image/png;base64, {{ gr_matriz_de_confusion_ad | safe}}"  width="100%" height="300">   
+                        </div>
+
+                        <div class="col-sm text-center" >
+                            <img src="data:image/png;base64, {{ gr_m_ad | safe}}"  width="100%" height="300"> 
+                        </div>  
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión del algoritmo de AdaBoost es: {{precision_ad}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            <p>Precisión de leave-one-out cross validation: {{precision_ad_LOOCV}}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm text-center" >
+                            {{tabla_precision_ad | safe}}
+                        </div> 
+                    </div>
+
+                </div>
+            
+            </section>
+        {% endif %}
+
+        {% if gr_matriz_de_confusion_xgb %}
+        <section class="card card-body mb-0">
+            <h1 class="display-1 text-center">AdaBoost</h1>
+
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <img src="data:image/png;base64, {{ gr_matriz_de_confusion_xgb | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <img src="data:image/png;base64, {{ gr_m_xgb | safe}}"  width="100%" height="300"> 
+                    </div>  
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión del algoritmo de AdaBoost es: {{precision_xgb}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión de leave-one-out cross validation: {{precision_xgb_LOOCV}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        {{tabla_precision_xgb | safe}}
+                    </div> 
+                </div>
+
+            </div>
+        
+        </section>
+    {% endif %}
+
+    {% if gr_matriz_de_confusion_catb %}
+        <section class="card card-body mb-0">
+            <h1 class="display-1 text-center">Cat Boost</h1>
+
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <img src="data:image/png;base64, {{ gr_matriz_de_confusion_catb | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <img src="data:image/png;base64, {{ gr_m_catb | safe}}"  width="100%" height="300"> 
+                    </div>  
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión del algoritmo de Cat Boost es: {{precision_catb}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión de leave-one-out cross validation: {{precision_catb_LOOCV}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        {{tabla_precision_catb | safe}}
+                    </div> 
+                </div>
+
+            </div>
+        
+        </section>
+    {% endif %}
+
+    {% if gr_matriz_de_confusion_km %}
+        <section class="card card-body mb-0">
+            <h1 class="display-1 text-center">K-Means</h1>
+
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <img src="data:image/png;base64, {{ gr_matriz_de_confusion_km | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <img src="data:image/png;base64, {{ gr_m_km | safe}}"  width="100%" height="300"> 
+                    </div>  
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión del algoritmo de K-Means es: {{precision_km}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        <p>Precisión de leave-one-out cross validation: {{precision_km_LOOCV}}</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" >
+                        {{tabla_precision_km | safe}}
+                    </div> 
+                </div>
+
+            </div>
+        
+        </section>
+    {% endif %}
+
+        
+    
+
+
+    
+
+        
+
+
+        
+        
+        {% comment %} Descomentar: Grafica de sensores {% endcomment %}
+        {% comment %} <section class="card card-body mb-4">
+            <h1 class="display-1 text-center">Grafica de sensores</h1> {% endcomment %}
+
+            {% comment %} GRIP LAYOUT {% endcomment %}
+            {% comment %} https://www.youtube.com/watch?v=k8ovx51cEBg {% endcomment %}
+            {% comment %} https://getbootstrap.com/docs/5.0/forms/layout/ {% endcomment %}
+            {% comment %} https://getbootstrap.com/docs/5.2/utilities/spacing/ {% endcomment %}
+
+            {% comment %} <div class="container">
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <h1> Sensor 1</h1>
+                        <img src="data:image/png;base64, {{ graph1 | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 2</h1>
+                        <img src="data:image/png;base64, {{ graph2 | safe}}"  width="100%" height="300"> 
+                    </div>  
+                    
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 3</h1>
+                        <img src="data:image/png;base64, {{ graph3 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 4</h1>
+                        <img src="data:image/png;base64, {{ graph4 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        <h1> Sensor 5</h1>
+                        <img src="data:image/png;base64, {{ graph5 | safe}}"  width="100%" height="300">   
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 6</h1>
+                        <img src="data:image/png;base64, {{ graph6 | safe}}"  width="100%" height="300"> 
+                    </div>  
+                    
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 7</h1>
+                        <img src="data:image/png;base64, {{ graph7 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                    <div class="col-sm text-center" >
+                        <h1> Sensor 8</h1>
+                        <img src="data:image/png;base64, {{ graph8 | safe}}"  width="100%" height="300"> 
+                    </div>
+
+                </div>
+            
+            </div> {% endcomment %}
+            {% comment %} <a href="/procesamiento">
+                <button type="button" class="btn btn-primary btn-sm">Actualizar pagina</button>  
+            </a> {% endcomment %}
+        {% comment %} </section> {% endcomment %}
+
+        
+    </div>
+
+    <div class=" container col-sm-12 mt-0 mb-4">
+        <a href="/seleccion-de-clasificador">
+            <button type="button" class="btn btn-primary btn-sm col-3 ">Regresar a procesamiento de datos</button>  
+        </a>
+    </div>
+
+    
+
+    
+
+</main>
+
+
+
+{% comment %} {% endif%} {% endcomment %}
+
+
+
+{% endblock  %}

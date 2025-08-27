@@ -1,0 +1,260 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Perfil del paciente  {% endblock%}
+
+{% block content%}
+
+<main class="container mt-4">
+        
+    {% comment %} -------------FICHA CLINICA------------------ {% endcomment %}
+
+    <div class="col-md-6 offset-md-3 mt-5 mb-4">
+        <section class="card card-body mb-4">
+
+            <h1 class="text-center">FICHA CLÍNICA</h1>
+            {% comment %} Mensajes de exito {% endcomment %}
+
+            {% if success  %}
+                <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                    <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                    </symbol>
+                </svg>
+
+                <div class="alert alert-success d-flex align-items-center mt-5" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+                    <div>
+                    {{success}}
+                    </div>
+                </div>
+            {% endif %}
+        
+            {% comment %} method="POST"  {% endcomment %}
+            <form class="row g-3">
+                {% csrf_token %}
+
+                    
+
+                    <div class="col-12">
+                        <label class="form-label">Motivo de Consulta:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_consulta.motivo_de_consulta}}
+                        </div>                    
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Diagnóstico:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_consulta.dianostico}}
+                        </div>  
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Tratamiento:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_consulta.tratamiento}}
+                        </div>  
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Sesiones:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_consulta.sesiones}}
+                        </div>  
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Nº sesión:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_consulta.id}}
+                        </div>  
+                    </div>
+
+                    <hr>
+                    
+                    <u>
+                        <h4><strong>ANTECEDENTES PERSONALES:</strong></h4>
+                    </u>
+
+                    <div class="col-2">
+                        <label class="form-label">Nº ficha:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+
+                            {% for form in forms_resultado_de_examenes_f|slice:":1" %}
+                               {{form.pacientes.id}}
+                            {% endfor %}
+
+                            
+                        </div>  
+                    </div>
+
+                    <div class="col-5">
+                        <label class="form-label">Nombre:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+
+                            {% for form in forms_resultado_de_examenes_f|slice:":1" %}
+                                {{form.pacientes.nombres}}
+                            {% endfor %}
+                            
+                        </div>  
+                    </div>
+                    <div class="col-5">
+                        <label class="form-label">Apellido:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+
+                            {% for form in forms_resultado_de_examenes_f|slice:":1" %}
+                                {{form.pacientes.apellidos}}
+                            {% endfor %}
+                            
+                        </div>  
+                   </div>
+
+                   <div class="col-3">
+                        <label class="form-label">Nº cedula:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {% for form in forms_resultado_de_examenes_f|slice:":1" %}
+                                {{form.pacientes.cedula}}
+                            {% endfor %}
+                          
+                        </div> 
+                    </div>
+                    
+                    <div class="col-9">
+                        <label class="form-label">Dirección</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_contactar.direccion}}
+                        </div> 
+                    </div>
+
+                    <div class="col-6">
+                        <label for="Telefono" class="form-label">Telefono de contacto:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_contactar.telefono}}
+                        </div>  
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_contactar.correo}}
+                        </div> 
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <label for="Fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_datos.fecha_de_nacimiento}}
+                        </div> 
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="Edad" class="form-label">Edad:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_datos.edad}}
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="Genero" class="form-label">Género:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_datos.genero}}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="Ocupacion" class="form-label">Ocupación/Oficio:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_datos.ocupacion_u_oficio}}
+                        </div>
+                    </div>
+                    
+                    <hr>
+
+                    <u>
+                        <h4><strong>ANTECEDENTES CLINICOS:</strong></h4>
+                    </u>
+
+                    <div class="col-12">
+                        <label class="form-label">Enfermedades:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_antecedentes_c.enfermedades}}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Medicamentos que toma actualmente:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_antecedentes_c.medicamentos}}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Antecedentes enfermedades crónicas:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_antecedentes_c.enfermedad}}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Antecedentes quirúrgicos:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_antecedentes_c.quirurgicos}}
+                        </div>
+                    </div>
+
+                    {% comment %} <div class="col-12">
+                        <label class="form-label">Alergias:</label>
+                        <div class="border rounded p-2 mb-2 bg-light text-dark">
+                            {{forms_antecedentes_c.alergias}}
+                        </div>
+                    </div> {% endcomment %}
+
+                    <hr>
+                    <u>
+                        <h4><strong>DATOS CARGADOS EN FORMATO CSV :</strong></h4>
+                    </u>
+
+                    <div class="col-12">
+                        <label for="Datos">Nota: En la columna diagnóstico representa el nombre de la etiqueta con la cual están identificado los datos CSV. Dicho nombre es importante a la hora de hacer el procesamiento de datos.</label>
+
+                        <table class="table table-bordered table-dark mt-4">
+                            <thead>
+                                <tr>
+                                    <th>Id examen</th>
+                                    <th>Datos csv</th>
+                                    <th>Fecha</th>
+                                    <th>Diagnóstico</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for form in forms_resultado_de_examenes_f %}
+                                    <tr>
+                                        <td>{{form.id}}</td>
+                                        <td>
+                                            <a href="{{form.datos.url}}" dowload> {{form.pacientes.nombres}}</a>                 
+                                        </td>
+                                        <td>{{form.fecha}}</td>
+                                        <td>{{form.diagnostico}}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>  
+
+                        </table>  
+
+                    </div>
+
+                    <hr>
+
+                        <a href="/lista-pacientes">
+                            <button type="button" class="btn btn-primary btn-sm col-12 ">Regresar a lista de pacientes</button>  
+                        </a>
+                                        
+            </form>
+        </section>
+    </div>
+</main>
+
+
+{% endblock  %}

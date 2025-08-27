@@ -1,0 +1,293 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Lista de pacientes  {% endblock%}
+
+{% block content%}
+
+<main class="container py-5">
+    {% comment %} <section class="card card-body"> {% endcomment %}
+        <h1 class="text-center">Formulario</h1>
+
+        <div class="mt-4">
+            <a> <strong>Nota 1.0:</strong> Para buscar la ficha clínica de un usuario por favor ingrese el número de cédula, el ID usuario y <strong>seleccione la acción Buscar Ficha clínica.</strong></a>
+        </div>
+        <div class="mt-4">
+            <a> <strong>Nota 1.1:</strong> Si no se acuerda el ID usuario puedes colocar un ID usuario no existente ejemplo (999999999) e ingresa el número de cédula.</a>
+        </div>
+        <div class="mt-4">
+            <a><strong>Nota 2.0:</strong> Para eliminar un archivo CSV ya registrado, ingrese el número id exámenes, número de cédula y  <strong>seleccione la acción Eliminar.</strong></a>
+        </div>
+        <div class="mt-4">
+            <a><strong>Nota 3.0:</strong> Para insertar un archivo CSV nuevos del paciente, tener en cuenta el número id usuario, el número de cédula, la selección del archivo sea (Formato CSV) escribir la clase del archivo que pertenece en el campo diagnóstico y  <strong>seleccione la acción Insertar.</strong></a>
+        </div>
+        <div class="mt-4">
+            <a><strong>Nota 4.0:</strong> Para hacer una búsqueda con las clases por favor, ingrese el nombre en el <strong> campo diagnóstico </strong> y  <strong>seleccione la acción Buscar diagnóstico.</strong> </a>
+        </div>
+        <div class="mt-4">
+            <a><strong>Nota 5.0:</strong> Para graficar las clases de los pacientes dar clic en el siguiente botón.
+                <a href="/comparar-imagenes">
+                    <button type="button" class="btn btn-primary btn-sm  ">siguiente</button>  
+                </a>
+            </a>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 offset-md-4 mt-5 mb-4">
+                <section class="card card-body">
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %} 
+
+                    {% if success  %}
+                    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                        </symbol>
+                    </svg>
+
+                    <div class="alert alert-success d-flex align-items-center mt-3" role="alert">
+                        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+                        <div>
+                        {{success}}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </symbol>
+                        </svg>
+
+                        <div class="alert alert-warning d-flex align-items-center mt-3" role="alert">
+                            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+                            <div class=>
+                            {{error}}
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label for="Num_ID">Número de ID:</label>
+                        <input type="number" name="ID" id="Num_ID" class="form-control" min="1" pattern="^[0-9]+"> 
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cc">Número de cédula:</label>
+                        <input type="number" name="cedula" id="cc" class="form-control" min="1" pattern="^[0-9]+" > 
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Datos">Datos locales:</label>
+                        <input type="file" name="datos" id="Datos" class="form-control" accept=".csv"> 
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Datos">Diagnóstico:</label>
+                        <input type="text" class="form-control" name="opciones2" placeholder="Por favor escriba la clase del archivo (CSV)">
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Datos">Seleccione una acción:</label>
+                        <select name="opciones" id="lang" class="form-select" aria-label="Default select example">
+                            <option selected>Seleccione una acción:</option>
+                            <option value="1">Buscar Ficha clínica</option>
+                            <option value="4">Buscar diagnóstico</option>
+                            <option value="2">Eliminar</option>
+                            <option value="3">Insertar</option>
+
+                        </select>
+                    </div>
+
+                    <input type="submit" value="Siguente" class="btn btn-primary mb-3">
+                </form>
+                
+                {% comment %} <a href="/lista-pacientes">
+                    <button class="btn btn-primary mb-3">Cargar todos los pacientes</button>
+                </a> {% endcomment %}
+            </section>
+           </div>
+        </div>
+        
+
+    {% comment %} </section> {% endcomment %}
+
+
+    <div class="m-4" >
+        <h1 class="display-1 text-center">Lista de pacientes registrados</h1>
+    </div>
+
+        {% comment %} ----------Tablero----------- {% endcomment %}
+        {% comment %} https://getbootstrap.com/docs/5.2/content/tables/#overview {% endcomment %}
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Id usuario</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Cédula</th>
+                    <th>Id exámenes</th>
+                    <th>Datos</th>
+                    <th>Diagnóstico</th>
+                    <th>Fecha</th>
+                    
+            
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for form in forms %}
+                    <tr>
+                        <td>{{ form.pacientes.id }}</td>
+                        <td>{{ form.pacientes.nombres }}</td>
+                        <td>{{ form.pacientes.apellidos }}</td>
+                        <td>{{ form.pacientes.cedula }}</td>
+                        <td>{{ form.id }}</td>
+                        <td>
+                            <a href="{{form.datos.url}}" dowload> {{form.pacientes.nombres}}</a> 
+                        </td>
+                        <td>{{ form.diagnostico }}</td>
+
+                        <td>{{ form.fecha }}</td>
+                        
+                    </tr>
+                {% endfor %}
+
+            </tbody>  
+        </table>      
+
+        {% comment %} ----------Tablero DE Contacto----------- {% endcomment %}
+        {% comment %} https://getbootstrap.com/docs/5.2/content/tables/#overview {% endcomment %}
+
+        {% comment %} <h1> TABLA DE CONTACTO </h1>
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Id contacto</th>
+                    <th>direcion</th>
+                    <th>telefono</th>
+                    <th>correo</th>
+                    <th>Id paciente</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for form in forms2 %}
+                    <tr>
+                        <td>{{ form.id }}</td>
+                        <td>{{ form.direccion }}</td>
+                        <td>{{ form.telefono }}</td>
+                        <td>{{ form.correo }}</td>
+                        <td>{{ form.pacientes.id }}</td>
+                        
+                        
+                    </tr>
+                {% endfor %}
+
+            </tbody>  
+        </table>       {% endcomment %}
+
+        {% comment %} ----------Tablero DE CONSULTA----------- {% endcomment %}
+        {% comment %} https://getbootstrap.com/docs/5.2/content/tables/#overview {% endcomment %}
+        {% comment %} <h1> TABLA DE CONSULTA </h1>
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Id consulta</th>
+                    <th>Motivo de consulta</th>
+                    <th>Dianostico</th>
+                    <th>Tratamiento</th>
+                    <th>Sesiones</th>
+                    <th>Id paciente</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for form in forms3 %}
+                    <tr>
+                        <td>{{ form.id }}</td>
+                        <td>{{ form.motivo_de_consulta }}</td>
+                        <td>{{ form.dianostico }}</td>
+                        <td>{{ form.tratamiento }}</td>
+                        <td>{{ form.sesiones }}</td>
+                        <td>{{ form.pacientes.id }}</td>
+                        
+                        
+                    </tr>
+                {% endfor %}
+
+            </tbody>  
+        </table>       {% endcomment %}
+
+        {% comment %} ----------Tablero DE Antecedentes_clinicos----------- {% endcomment %}
+        {% comment %} https://getbootstrap.com/docs/5.2/content/tables/#overview {% endcomment %}
+        {% comment %} <h1> TABLA DE ANTECENDENTES CLINICOS </h1>
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Id Antecedentes clinicos</th>
+                    <th>enfermedades</th>
+                    <th>medicamentos</th>
+                    <th>enfermedad</th>
+                    <th>quirurgicos</th>
+                    <th>Id paciente</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for form in forms4 %}
+                    <tr>
+                        <td>{{ form.id }}</td>
+                        <td>{{ form.enfermedades }}</td>
+                        <td>{{ form.medicamentos }}</td>
+                        <td>{{ form.enfermedad }}</td>
+                        <td>{{ form.quirurgicos }}</td>
+                        <td>{{ form.pacientes.id }}</td>
+                        
+                        
+                    </tr>
+                {% endfor %}
+
+            </tbody>  
+        </table>       {% endcomment %}
+
+        {% comment %} ----------Tablero DE Datos----------- {% endcomment %}
+        {% comment %} https://getbootstrap.com/docs/5.2/content/tables/#overview {% endcomment %}
+        {% comment %} <h1> TABLA DE DATOS </h1>
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Id Datos</th>
+                    <th>fecha_de_nacimiento</th>
+                    <th>edad</th>
+                    <th>genero</th>
+                    <th>ocupacion_u_oficio</th>
+                    <th>Id paciente</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for form in forms5 %}
+                    <tr>
+                        <td>{{ form.id }}</td>
+                        <td>{{ form.fecha_de_nacimiento }}</td>
+                        <td>{{ form.edad }}</td>
+                        <td>{{ form.genero }}</td>
+                        <td>{{ form.ocupacion_u_oficio }}</td>
+                        <td>{{ form.pacientes.id }}</td>
+                        
+                        
+                    </tr>
+                {% endfor %}
+
+            </tbody>  
+        </table>       {% endcomment %}
+
+
+
+</main>
+
+{% endblock  %}
+

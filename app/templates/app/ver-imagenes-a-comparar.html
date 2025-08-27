@@ -1,0 +1,79 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Comparar imagenes {% endblock%}
+
+{% block content%}
+
+<main class="container py-5">
+
+
+
+<a href="/comparar-imagenes">
+    <button type="button" class="btn btn-primary btn-sm col-2 ">Regresar</button>  
+</a>
+<section class="card card-body mb-4">
+    <h1 class="display-1 text-center">Gráficas</h1>
+
+    {% comment %} GRIP LAYOUT {% endcomment %}
+    {% comment %} https://www.youtube.com/watch?v=k8ovx51cEBg {% endcomment %}
+    {% comment %} https://getbootstrap.com/docs/5.0/forms/layout/ {% endcomment %}
+    {% comment %} https://getbootstrap.com/docs/5.2/utilities/spacing/ {% endcomment %}
+
+    <div class="row">
+        <div class="col-sm text-center" > 
+            <h6>Id: ({{id_1}}), Diagnóstico: ({{clase_1}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g1 | safe}}"  width="100%" height="300">   
+        </div>
+
+        <div class="col-sm text-center" >
+            <h6>Id: ({{id_2}}), Diagnóstico: ({{clase_2}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g2 | safe}}"  width="100%" height="300">   
+            
+        </div>  
+        
+    </div>
+
+    <div class="row">
+        <div class="col-sm text-center" > 
+            <h6>Id: ({{id_3}}), Diagnóstico: ({{clase_3}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g3 | safe}}"  width="100%" height="300"> 
+        </div>
+
+        <div class="col-sm text-center" >
+            <h6>Id: ({{id_4}}), Diagnóstico: ({{clase_4}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g4 | safe}}"  width="100%" height="300"> 
+        </div>  
+    </div>
+
+    <div class="row">
+        <div class="col-sm text-center" > 
+            <h6>Id: ({{id_5}}), Diagnóstico: ({{clase_5}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g5 | safe}}"  width="100%" height="300">   
+        </div>
+
+        <div class="col-sm text-center" >
+            <h6>Id: ({{id_6}}), Diagnóstico: ({{clase_6}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g6 | safe}}"  width="100%" height="300">   
+            
+        </div>  
+        
+    </div>
+
+    <div class="row">
+        <div class="col-sm text-center" > 
+            <h6>Id: ({{id_7}}), Diagnóstico: ({{clase_7}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g7 | safe}}"  width="100%" height="300"> 
+        </div>
+
+        <div class="col-sm text-center" >
+            <h6>Id: ({{id_8}}), Diagnóstico: ({{clase_8}}).</h6>
+            <img src="data:image/png;base64, {{ graph_g8 | safe}}"  width="100%" height="300"> 
+        </div>  
+    </div>
+</section>
+
+{% comment %} {% if graph_g1 %}
+{% endif%} {% endcomment %}
+
+</main>
+{% endblock  %}

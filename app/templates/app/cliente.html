@@ -1,0 +1,1243 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Gráficos en linea {% endblock%}
+
+{% block content%}
+
+<main class="container mt-4">
+    <a href="/datos-en-linea-v2">
+        <button type="button" class="btn btn-primary btn-sm col-1.8 ">Borrar graficos</button>  
+    </a>
+    <section class="card card-body mb-4">
+        <h1 class="display-1 text-center">Datos en linea</h1>
+        <!-- ******************************** -->
+        <div class="text-center">
+            <button id="myButton" class="btn btn-primary btn-sm col-1.8" >Iniciar</button>
+            <h1 style="color:#FFD700" ><div id="msjDiv"></div> </h1>
+        </div>
+        <!-- ******************************** -->
+
+        <h4 class="text-center">cronometro</h4>
+        <div id="timer" class="text-center">
+            <h3>00:00</h3>
+        </div>
+
+        
+        <div class="row">
+
+            <div class="col-sm text-center" > 
+                <!-- <a href="https://parzibyte.me/blog">By Parzibyte</a> -->
+                <div style="width: 100%">
+                    <canvas id="grafica"></canvas>
+                </div>
+            </div>
+
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica2"></canvas>
+                </div>   
+            </div>   
+            
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica3"></canvas>
+                </div>   
+            </div> 
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica4"></canvas>
+                </div>   
+            </div> 
+            
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica5"></canvas>
+                </div>   
+            </div> 
+
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica6"></canvas>
+                </div>   
+            </div> 
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica7"></canvas>
+                </div>   
+            </div> 
+            
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica8"></canvas>
+                </div>   
+            </div> 
+
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas id="grafica8"></canvas>
+                </div>   
+            </div> 
+
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm text-center" >
+                <div style="width: 100%">
+                    <canvas style="width: 100%" id="graficas_union" ></canvas>
+                </div>   
+            </div> 
+        </div>
+
+    </section>
+</main>
+
+    
+    {% comment %} **************************************************** {% endcomment %}
+    {% comment %} **************************************************** {% endcomment %}
+    <main class="container mt-4">
+        
+    
+        {% comment %} Graficando los datos del paciente {% endcomment %}
+        {% if graph_g %}
+    
+            <section class="card card-body mb-4">
+                <h1 class="display-1 text-center">Grafica general</h1>
+    
+                <div class="row">
+                    <div class="col-sm text-center" > 
+                        
+                            <div style="text-align: center !important;">
+                                <img src="data:image1/png;base64, {{ graph_g | safe}}" width="100%" height="600">   
+                            </div>
+                        
+                    </div>           
+                </div>
+                <a href="/datos-local">
+                    <button type="button" class="btn btn-primary btn-sm">Actualizar pagina</button>  
+                </a>
+            </section>
+    
+    
+    
+    
+            <section class="card card-body mb-4">
+                <h1 class="display-1 text-center">Datos local</h1>
+            
+                {% comment %} GRIP LAYOUT {% endcomment %}
+                {% comment %} https://www.youtube.com/watch?v=k8ovx51cEBg {% endcomment %}
+                {% comment %} https://getbootstrap.com/docs/5.0/forms/layout/ {% endcomment %}
+                {% comment %} https://getbootstrap.com/docs/5.2/utilities/spacing/ {% endcomment %}
+    
+                <div class="container">
+    
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <h1> Sensor 1</h1>
+                            <img src="data:image/png;base64, {{ graph1 | safe}}"  width="100%" height="300">   
+                        </div>
+    
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 2</h1>
+                            <img src="data:image/png;base64, {{ graph2 | safe}}"  width="100%" height="300"> 
+                        </div>  
+                        
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 3</h1>
+                            <img src="data:image/png;base64, {{ graph3 | safe}}"  width="100%" height="300"> 
+                        </div>
+            
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 4</h1>
+                            <img src="data:image/png;base64, {{ graph4 | safe}}"  width="100%" height="300"> 
+                        </div>
+    
+                    </div>
+    
+                    <div class="row">
+                        <div class="col-sm text-center" > 
+                            <h1> Sensor 5</h1>
+                            <img src="data:image/png;base64, {{ graph5 | safe}}"  width="100%" height="300">   
+                        </div>
+    
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 6</h1>
+                            <img src="data:image/png;base64, {{ graph6 | safe}}"  width="100%" height="300"> 
+                        </div>  
+                        
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 7</h1>
+                            <img src="data:image/png;base64, {{ graph7 | safe}}"  width="100%" height="300"> 
+                        </div>
+            
+                        <div class="col-sm text-center" >
+                            <h1> Sensor 8</h1>
+                            <img src="data:image/png;base64, {{ graph8 | safe}}"  width="100%" height="300"> 
+                        </div>
+    
+                    </div>
+                
+                </div>
+            </section>
+    
+        {% endif%}
+    
+
+
+        {% comment %} -------------FICHA CLINICA------------------ {% endcomment %}
+    
+        <div class="col-md-6 offset-md-3 mt-5 mb-4">
+            <section class="card card-body mb-4">
+    
+                <h1 class="text-center">FICHA CLÍNICA</h1>
+                <div class="mt-4 mb-4">
+                    <a> <strong>Anuncio importante:</strong> Este formulario solamente se usa. Cuando no encuentras el usuario en la lista de pacientes</a>
+                </div>
+                
+            
+                {% comment %} method="POST"  {% endcomment %}
+                <form method="POST"  class="row g-3">
+                        <div class="col-12">
+                            <label for="Motivo_de_Consulta" class="form-label">Motivo de Consulta:</label>
+                            <input type="text" class="form-control" name="consulta" id="Motivo_de_Consulta" required="" >
+                        </div>
+    
+                        <div class="col-12">
+                            <label for="Dianostico" class="form-label">Diagnóstico:</label>
+                            <input type="text" class="form-control" name="dianostico" id="Dianostico" required="">
+                        </div>
+    
+                        <div class="col-12">
+                            <label for="Tratamiento" class="form-label">Tratamiento:</label>
+                            <input type="text" class="form-control" name="tratamiento" id="Tratamiento" required="">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="Sesiones" class="form-label">Sesiones:</label>
+                            <input type="text" class="form-control" name="sesiones" id="Sesiones" required="">
+                        </div>
+                        
+                        <hr>
+                        
+                        <u>
+                            <h4><strong>ANTECEDENTES PERSONALES:</strong></h4>
+                        </u>
+    
+                        <div class="col-4">
+                            <label for="Nombre" class="form-label">Nombre:</label>
+                            <input type="text" name="nombres" id="Nombre" class="form-control" placeholder="Escriba sus nombres" required=""> 
+                        </div>
+                        
+                        <div class="col-4">
+                            <label for="Apellido" class="form-label">Apellido:</label>
+                            <input type="text" name="apellidos" id="Apellido" class="form-control" placeholder="Escriba sus apellidos" required=""> 
+                       </div>
+    
+                       <div class="col-4">
+                            <label for="cc" class="form-label">Numero de cedula:</label>
+                            <input type="number" name="cedula" id="cc" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="Direccion" class="form-label">Dirección</label>
+                            <input type="text" class="form-control" name="direccion" id="Direccion" placeholder="Ejemplo: carrera 7 # 6-78" required="">
+                        </div>
+    
+                        <div class="col-6">
+                            <label for="Telefono" class="form-label">Teléfono de contacto:</label>
+                            <input type="number" name="telefono" id="Telefono" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                        </div>
+    
+                        <div class="col-md-6">
+                            <label for="Email" class="form-label">Email:</label>
+                            <input type="email" class="form-control" name="correo" id="Email" required="">
+                        </div>
+    
+                        <div class="col-md-4">
+                            <label for="Fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
+                            <input type="date" class="form-control" name="fecha_de_nacimiento" id="Fecha_nacimiento" required="">
+                        </div>
+    
+                        <div class="col-md-2">
+                            <label for="Edad" class="form-label">Edad:</label>
+                            <input type="number" name="edad" id="Edad" class="form-control" min="1" pattern="^[0-9]+" required=""> 
+                        </div>
+    
+                        <div class="col-md-2">
+                            <label for="Genero" class="form-label">Género:</label>
+                            <input type="text" class="form-control" name="genero" id="Genero" placeholder="M o F" required="">
+                        </div>
+    
+                        <div class="col-md-4">
+                            <label for="Ocupacion" class="form-label">Ocupación/Oficio:</label>
+                            <input type="text" class="form-control" name="ocupacion" id="Ocupacion" required="">
+                        </div>
+                        
+                        <hr>
+    
+                        <u>
+                            <h4><strong>ANTECEDENTES CLÍNICOS:</strong></h4>
+                        </u>
+                        
+                        <div class="col-12">
+                            <label for="Enfermedades" class="form-label">Enfermedades:</label>
+                            <input type="text" class="form-control" name="enfermedades" id="Enfermedades" required="">
+                        </div>
+    
+                        <div class="col-12">
+                            <label for="Medicamentos_que_toma_actualmente" class="form-label">Medicamentos que toma actualmente:</label>
+                            <input type="text" class="form-control" name="medicamentos" id="Medicamentos_que_toma_actualmente" required="">
+                        </div>
+    
+                        <div class="col-12">
+                            <label for="Antecedentes_cronicos" class="form-label">Antecedentes enfermedades crónicas:</label>
+                            <input type="text" class="form-control" name="cronicas" id="Antecedentes_cronicos" required="">
+                        </div>
+    
+                        <div class="col-12">
+                            <label for="Antecedentes_quirurgicos" class="form-label">Antecedentes quirúrgicos:</label>
+                            <input type="text" class="form-control" name="quirurgicos" id="Antecedentes_quirurgicos" required="">
+                        </div>
+    
+                        <hr>
+                        <u>
+                            <h4><strong>CARGAR DATOS FORMATO CSV:</strong></h4>
+                        </u>
+    
+                        <div class="mb-3">
+                            <label for="Diagnostico">Diagnóstico:</label>
+                            <input type="text" class="form-control" name="opciones" id="Diagnostico" required="">   
+                        </div>
+                </form>
+
+                <div class="col-md-12 text-center">
+
+                    <!-- ******************************** -->
+                    <button id="myButton2" class="btn btn-primary btn-sm col-1.8" >Enviar-datos</button>
+                    
+                    <h1 style="color:#FF0000" ><div id="msjError"></div> </h1>
+                    {% comment %} <h1 style="color:#008000" ><div id="msjExistoso"></div> </h1> {% endcomment %}
+
+                    {% comment %} Mensajes de exito {% endcomment %}
+                    {% comment %} {% if success  %} {% endcomment %}
+                        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                            <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                            </symbol>
+                        </svg>
+                
+                        <div id="successDiv">
+                            <div class="alert alert-success d-flex align-items-center mt-1" role="alert">
+                                <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+                                <div id="msjExistoso">
+                                {% comment %} {{success}} {% endcomment %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                    {% comment %} {% endif %} {% endcomment %}
+
+                    {% comment %} MENSAJE DE ERROR {% endcomment %}
+                    {% comment %} {% if error %} {% endcomment %}
+                        
+                            
+                            
+                            <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                                </symbol>
+                            </svg>
+                        <div id="errorDiv">
+                            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+                                    <div id="msjErroresFormulario">
+                                    {% comment %} {{error}} {% endcomment %}
+                                    </div>
+                            </div>                                           
+                        </div>
+
+                    {% comment %} {% endif %} {% endcomment %}
+
+                    <!-- ******************************** -->
+                            
+                </div>
+                        
+                
+
+                
+
+
+
+
+                
+            </section>
+        </div>
+    </main>
+    {% comment %} **************************************************** {% endcomment %}
+    {% comment %} **************************************************** {% endcomment %}
+
+    {% comment %} <section class="card card-body">
+        <h1>Boton para enviar datos a la hora de dar click</h1>
+        
+        <!-- ******************************** -->
+        <div class="text-center">
+            <button id="myButton2" class="btn btn-primary btn-sm col-1.8" >Enviar-datos</button>
+            <h1 style="color:#FF0000" ><div id="msjError"></div> </h1>
+        </div>
+        <!-- ******************************** -->
+    </section> {% endcomment %}
+
+
+<script>
+
+    //---------------------------------------------------
+    //------------------ OTRA FORMA DE GRAFICAR (1)------
+    //---------------------------------------------------
+
+    
+    // Obtener una referencia al elemento canvas del DOM
+    const $grafica = document.querySelector("#grafica");
+    const $grafica2 = document.querySelector("#grafica2");
+    const $grafica3 = document.querySelector("#grafica3");
+    const $grafica4 = document.querySelector("#grafica4");
+    const $grafica5 = document.querySelector("#grafica5");
+    const $grafica6 = document.querySelector("#grafica6");
+    const $grafica7 = document.querySelector("#grafica7");
+    const $grafica8 = document.querySelector("#grafica8");
+    const $graficas_union = document.querySelector("#graficas_union");
+
+    // Seleccionamos los elementos del DOM
+    const myButton = document.querySelector("#myButton");
+    const myDiv = document.querySelector("#msjDiv");
+    const timerDisplay = document.querySelector("#timer");
+
+
+    // Las etiquetas son las que van en el eje X.   
+    const etiquetas = []
+
+    let incremento=0
+    let iterando=10
+    var intervalId;
+    let guardar;
+    let array;
+
+    let startTime;
+    let elapsedTime = 0;
+    let timerInterval;
+
+    let clicked = false;
+
+    // Función que actualiza el cronómetro
+    function updateTimer() {
+    const elapsed = Date.now() - startTime + elapsedTime;
+    
+    // const hours = Math.floor((elapsed / 3600000) % 24);
+    
+    const minutes = Math.floor((elapsed / 60000) % 60);
+    const seconds = Math.floor((elapsed / 1000) % 60);
+    
+    timerDisplay.textContent = `
+        ${minutes.toString().padStart(2, "0")}:
+        ${seconds
+        .toString()
+        .padStart(2, "0")}`;
+    }
+
+    // Función que inicia el cronómetro
+    function startTimer() {
+    startTime = Date.now();
+    timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    // Función que pausa el cronómetro
+    function pauseTimer() {
+    clearInterval(timerInterval);
+    elapsedTime += Date.now() - startTime;
+    }
+
+
+
+
+    var chart = new Chart($grafica, {
+        type: 'line',
+        data: {
+            //labels: etiquetas, // Aquí van las etiquetas
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'SP-3',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgba(54, 162, 235, 1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    var chart2 = new Chart($grafica2, {
+    type: 'line',
+    data: {
+        labels: etiquetas, // Aquí van las etiquetas
+        datasets: [{
+            label: 'MQ-3',
+            data: [], // Aquí van los datos
+            fill: false,
+            borderColor: 'rgba(255, 159, 64, 1)',
+            tension: 0.01
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var chart3 = new Chart($grafica3, {
+    type: 'line',
+    data: {
+        labels: etiquetas, // Aquí van las etiquetas
+        datasets: [{
+            label: 'TGS 822',
+            data: [], // Aquí van los datos
+            fill: false,
+            borderColor: 'rgb(255, 99, 132, 1)',
+            tension: 0.01
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var chart4 = new Chart($grafica4, {
+        type: 'line',
+        data: {
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'MQ-138',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgb(151, 161, 50,1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    var chart5 = new Chart($grafica5, {
+        type: 'line',
+        data: {
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'MQ-137',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgb(151, 161, 134, 1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    var chart6 = new Chart($grafica6, {
+        type: 'line',
+        data: {
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'TGS 813',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgb(0, 255, 67, 1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    var chart7 = new Chart($grafica7, {
+        type: 'line',
+        data: {
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'TGS 800',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgb(0, 68, 255, 1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    var chart8 = new Chart($grafica8, {
+        type: 'line',
+        data: {
+            labels: etiquetas, // Aquí van las etiquetas
+            datasets: [{
+                label: 'MQ-135',
+                data: [], // Aquí van los datos
+                fill: false,
+                borderColor: 'rgb(139, 0, 0, 1)',
+                tension: 0.01
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    //---------------------------------------------------
+
+
+
+    // // Función para obtener los datos desde la websocket
+    const datos_1=[]
+    const datos_2=[]
+    const datos_3=[]
+    const datos_4=[]
+    const datos_5=[]
+    const datos_6=[]
+    const datos_7=[]
+    const datos_8=[]
+
+    
+    //---------------------------------------------------------
+    //---------------------------------------------------------
+    //---------------------------------------------------------
+
+
+    // Agregar un event listener al botón para que se ejecute la función cuando se presione
+    myButton.addEventListener("click", () => {
+
+        
+
+        
+        // solamente puede dar una vez clic del resto tiene que actulizar la pagina y al mismo
+        // tiempo cierra seción con el servidor
+
+        if (!clicked) {
+            clicked = true;
+            // código para ejecutar cuando se hace clic en el botón
+            myButton.style.backgroundColor = 'green';
+
+
+            // conecatndo de forma local
+            // const socket = new WebSocket("ws://localhost:8001/");
+                
+            // // Conectando al servidor que se alojo en produccion en render
+            const socket = new WebSocket("wss://websockets-echo-o4pd.onrender.com/");
+
+
+            // Escucha el evento 'open' del objeto WebSocket
+            socket.addEventListener('open', (event) => {
+                
+                // Inicia el cronometro a correr para saber el tiempo que se demora la arquisicion de datos
+                startTimer();
+
+                // Envía un mensaje al servidor y (cliente.py)
+                socket.send('conectando al servidor');
+                socket.send('conectando al servidor');
+
+                //console.log(`Mensaje recibido del servidor: ${event.data}`);
+
+            }); // fin de socket.addEventListener('open', (event)
+
+
+            // Escucha el evento 'message' del objeto WebSocket para recibir mensajes del servidor
+            socket.addEventListener('message', (event) => {
+
+                if (event.data == 'conectando al servidor'){
+                    {% comment %} console.log(`Mensaje recibido del servidor: ${event.data}`); {% endcomment %}
+                }else{
+                    
+                    // ************************************************************
+
+                    // Agregar el mensaje al div
+                    // myDiv.innerText = "Hola, has presionado el botón!";
+
+
+                    //console.log("conectado al servidor")
+                    
+                    
+                    // Guardamos el dato obtenido del servidor en una variable local
+                    guardar = event.data;
+
+                    //console.log('Mensaje recibido:', event.data);
+
+                    // Obtenemos un array de tipo string
+                    array = guardar.split(",");
+
+                    function obtenerDatos1() {
+                    // Aquí se obtienen los datos desde la websocket
+                        datos_1.push(+array[0]);
+                        //console.log("*************array = guardar.split(",");***************")
+                        //console.log(datos_1)
+                        return {datos_1};
+                    }
+
+                    function obtenerDatos2() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_2.push(+array[1]);
+                    return {datos_2};
+                    }
+
+                    function obtenerDatos3() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_3.push(+array[2]);
+                    return {datos_3};
+                    }
+
+                    function obtenerDatos4() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_4.push(+array[3]);
+                    return {datos_4};
+                    }
+
+                    function obtenerDatos5() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_5.push(+array[4]);
+                    return {datos_5};
+                    }
+
+                    function obtenerDatos6() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_6.push(+array[5]);
+                    return {datos_6};
+                    }
+
+                    function obtenerDatos7() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_7.push(+array[6]);
+                    return {datos_7};
+                    }
+
+                    function obtenerDatos8() {
+                    // Aquí se obtienen los datos desde la websocket
+                    datos_8.push(+array[7]);
+                    return {datos_8};
+                    }
+
+                    function actualizarGraficos() {
+                        // Cerrar la conexión después de recibir un cierto número de mensajes
+                        
+
+
+                        // Obtener los datos desde la websocket
+                        let {datos_1} = obtenerDatos1();
+                        let {datos_2} = obtenerDatos2();
+                        let {datos_3} = obtenerDatos3();
+                        let {datos_4} = obtenerDatos4();
+                        let {datos_5} = obtenerDatos5();
+                        let {datos_6} = obtenerDatos6();
+                        let {datos_7} = obtenerDatos7();
+                        let {datos_8} = obtenerDatos8();
+
+                        // console.log(datos_1)
+                        // console.log(datos_2)
+
+                        // Actualizar los datos del gráfico
+                        chart.data.datasets[0].data = datos_1
+                        chart2.data.datasets[0].data = datos_2
+                        chart3.data.datasets[0].data = datos_3
+                        chart4.data.datasets[0].data = datos_4
+                        chart5.data.datasets[0].data = datos_5
+                        chart6.data.datasets[0].data = datos_6
+                        chart7.data.datasets[0].data = datos_7
+                        chart8.data.datasets[0].data = datos_8
+
+
+                        incremento=incremento+1
+                        {% comment %} console.log(`**********************************`); {% endcomment %}
+                        {% comment %} console.log(`incremento es igual:: ${incremento}`); {% endcomment %}
+                        {% comment %} console.log(`**********************************`); {% endcomment %}
+
+                        // Si tenemos más de 10 datos, eliminamos el primer dato para mantener una ventana de 10 datos
+                        // if(datos_1.length > iterando) {
+                        //     datos_1.shift();
+                        // }
+
+                        etiquetas.push(incremento)
+
+                        chart.update();
+                        chart2.update();
+                        chart3.update();
+                        chart4.update();
+                        chart5.update();
+                        chart6.update();
+                        chart7.update();
+                        chart8.update();
+
+                        //console.log("**********actualizarGraficos***********")
+                        //console.log(array)
+                        //console.log(incremento)
+
+                        // Despues que pasen 10 segundos muestra el mensaje
+
+                        
+                        if (incremento == 10){
+                            myDiv.innerText = 'Puedes soplar por favor'
+
+                        }
+
+                        // Si ya se graficaron 320 punto. se grafica la union de las graficas
+                        if (incremento == 320){
+                            //console.log("**** ENTRE *****")
+
+                            const datosSensor1= {
+                                label: "SP-3",
+                                data: datos_1, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgba(54, 162, 235, 0.0)', // Color de fondo (0.2) pa que aclare (0.0) no coloca 
+                                borderColor: 'rgba(54, 162, 235, 1)', // Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor2= {
+                                label: "MQ-3",
+                                data: datos_2, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgba(255, 159, 64, 0.0)',// Color de fondo
+                                borderColor: 'rgba(255, 159, 64, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor3= {
+                                label: "TGS 822",
+                                data: datos_3, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(255, 99, 132, 0.0)',// Color de fondo
+                                borderColor: 'rgb(255, 99, 132, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor4= {
+                                label: "MQ-138",
+                                data: datos_4, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(151, 161, 50, 0.0)',// Color de fondo
+                                borderColor: 'rgb(151, 161, 50,1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor5= {
+                                label: "MQ-137",
+                                data: datos_5, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(151, 161, 134, 0.0)',// Color de fondo
+                                borderColor: 'rgb(151, 161, 134, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor6= {
+                                label: "TGS 813",
+                                data: datos_6, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(0, 255, 67, 0.0)',// Color de fondo
+                                borderColor: 'rgb(0, 255, 67, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor7= {
+                                label: "TGS 800",
+                                data: datos_7, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(0, 68, 255, 0.0)',// Color de fondo
+                                borderColor: 'rgb(0, 68, 255, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+                            const datosSensor8= {
+                                label: "MQ-135",
+                                data: datos_8, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+                                backgroundColor: 'rgb(139, 0, 0, 0.0)',// Color de fondo
+                                borderColor: 'rgb(139, 0, 0, 1)',// Color del borde
+                                borderWidth: 1,// Ancho del borde
+                            };
+
+
+
+
+
+                            // union de las graficas 
+                            var chart_union = new Chart($graficas_union, {
+                                type: 'line',// Tipo de gráfica
+                                data: {
+                                    labels: etiquetas,
+                                    datasets: [
+                                        datosSensor1,
+                                        datosSensor2,
+                                        datosSensor3,
+                                        datosSensor4,
+                                        datosSensor5,
+                                        datosSensor6,
+                                        datosSensor7,
+                                        datosSensor8,
+                                        // Aquí más datos...
+                                    ]
+                                },
+                                options: {
+                                    title: {
+                                        display: true,
+                                        text: 'Grafica de todos los Sensonres'
+                                    },
+                                    scales: {
+                                        yAxes: [{
+                                            ticks: {
+                                                beginAtZero: true
+                                            }
+                                        }],
+                                    },
+                                }
+                            });
+
+                            console.log("********* 0 cerramos sesion **********")
+                            pauseTimer();
+                            socket.close(); 
+   
+                        }
+
+                        
+
+                    }
+
+                    actualizarGraficos();
+
+                    //**************************************************************
+
+                    {% comment %} console.log(`Mensaje recibido del servidor: ${event.data}`); {% endcomment %}
+                }
+
+                
+
+            }); // fin de socket.addEventListener('message', (event)
+
+
+            // Escucha el evento 'error' del objeto WebSocket para manejar errores de conexión
+            socket.addEventListener('error', (event) => {
+                console.error('Este error se produce porque el servidor no esta funcionando bien:', event);
+                myDiv.innerText = 'Este error se produce porque el servidor no esta funcionando bien:', event
+            }); // fin socket.addEventListener('error', (event)
+
+
+            // Escucha el evento 'close' del objeto WebSocket para manejar el cierre de la conexión
+            socket.addEventListener('close', (event) => {
+                {% comment %} console.log('Se ha alcanzado el límite máximo de clientes'); {% endcomment %}
+                {% comment %} console.log("********* 3 cerramos sesion **********") {% endcomment %}
+
+                // msjDiv.innerText = 'Se ha alcanzado el límite máximo de clientes'
+                myDiv.innerText = 'Conexión cerrada'
+
+                // se pausa el tiempo cuando se cierre la coneccion del cliente
+                pauseTimer();
+                socket.close();
+        
+            }); // fin de socket.addEventListener('close', (event)
+
+        } // fin de clicked
+
+    }); // fin de (myButton.addEventListener("click")
+
+
+    // ******************************************************
+    // creanto el boton para hacer el envio de datos a django
+    // ******************************************************
+
+    // Seleccionamos los elementos del DOM
+    const myButton2 = document.querySelector("#myButton2");
+    const myDivError = document.querySelector("#msjError");
+
+    const myDivExistoso = document.querySelector("#msjExistoso");
+    const myDivErroresFormulario = document.querySelector("#msjErroresFormulario");
+
+
+    var successDiv = document.getElementById("successDiv");
+    {% comment %} Ocultamos la ventana de success {% endcomment %}
+    successDiv.style.display = "none";
+
+
+    var errorDiv = document.getElementById("errorDiv");
+    {% comment %} Ocultamos la ventana de success {% endcomment %}
+    errorDiv.style.display = "none";
+
+
+    
+
+
+    
+
+
+    
+
+
+
+
+    // Agregar un event listener al botón para que se ejecute la función cuando se presione
+    myButton2.addEventListener("click", () => {
+
+        // Campos de la ficha clinica
+        const motivoConsulta = document.querySelector('#Motivo_de_Consulta').value;
+        const dianostico = document.querySelector('#Dianostico').value;
+        const tratamiento = document.querySelector('#Tratamiento').value;
+        const sesiones = document.querySelector('#Sesiones').value;
+
+        //{% comment %} ANTECEDENTES PERSONALES {% endcomment %}
+        const nombre = document.querySelector('#Nombre').value;
+        const apellido = document.querySelector('#Apellido').value;
+        const cedula = document.querySelector('#cc').value;
+        const direccion = document.querySelector('#Direccion').value;
+        const telefono = document.querySelector('#Telefono').value;
+        const email = document.querySelector('#Email').value;
+        const fechaNacimiento = document.querySelector('#Fecha_nacimiento').value;
+        const edad = document.querySelector('#Edad').value;
+        const genero = document.querySelector('#Genero').value;
+        const ocupacion = document.querySelector('#Ocupacion').value;
+
+        //{% comment %} ANTECEDENTES CLINICOS {% endcomment %}
+        const enfermedades = document.querySelector('#Enfermedades').value;
+        const medicamentosActualmente = document.querySelector('#Medicamentos_que_toma_actualmente').value;
+        const antecedentesCronicos = document.querySelector('#Antecedentes_cronicos').value;
+        const antecedentesQuirurgicos = document.querySelector('#Antecedentes_quirurgicos').value;
+        
+        //{% comment %} CARGAR DATOS FORMATO CSV {% endcomment %}
+        const diagnostico = document.querySelector('#Diagnostico').value;
+
+        
+        
+        //{% comment %} Simulando los datos de los sensores {% endcomment %}
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+        //datos_1.push(1)
+//
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+        //datos_2.push(2)
+//
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+        //datos_3.push(3)
+//
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+        //datos_4.push(4)
+//
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+        //datos_5.push(5)
+//
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+        //datos_6.push(6)
+//
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+        //datos_7.push(7)
+//
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+        //datos_8.push(8)
+
+        if (datos_1.length == 0){
+            myDivError.innerText = 'Señor usuario verifique que el sistema multisensorial este conectado'
+        }else{
+
+            let datos = {
+                motivoConsulta1: motivoConsulta,
+                dianostico1: dianostico,
+                tratamiento1: tratamiento,
+                sesiones1: sesiones,
+                nombre1: nombre,
+                apellido1: apellido,
+                cedula1: cedula,
+                direccion1: direccion,
+                telefono1: telefono,
+                email1: email,
+                fechaNacimiento1: fechaNacimiento,
+                edad1: edad,
+                genero1: genero,
+                ocupacion1: ocupacion,
+                enfermedades1: enfermedades,
+                medicamentosActualmente1: medicamentosActualmente,
+                antecedentesCronicos1: antecedentesCronicos,
+                antecedentesQuirurgicos1: antecedentesQuirurgicos,
+                diagnostico1: diagnostico,
+                dato1: datos_1,
+                dato2: datos_2,
+                dato3: datos_3,
+                dato4: datos_4,
+                dato5: datos_5,
+                dato6: datos_6,
+                dato7: datos_7,
+                dato8: datos_8,
+            };
+
+            {% comment %} let datos = [1,2,3,4,5] {% endcomment %}
+    
+            
+            function getCookie(name) {
+                var cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    var cookies = document.cookie.split(';');
+                    for (var i = 0; i < cookies.length; i++) {
+                        var cookie = cookies[i].trim();
+                        // Does this cookie string begin with the name we want?
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+
+            fetch("/datos-en-linea-v2/",{
+              method: "POST",
+              body: JSON.stringify(datos),
+              headers: {
+                  "X-CSRFToken": getCookie('csrftoken'),
+                  'Content-Type': 'application/json',
+              }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data.success); // Imprime el mensaje de éxito en la consola
+
+                if (data.success == 1){ // se cargaron los datos de formas exitosa
+                    // Mostrar el div
+                    successDiv.style.display = "block";
+                    myDivExistoso.innerText = "Los datos se cargaron exitosamente"
+                
+                    setTimeout(() => {
+                        // despues de 5 segundo se actualiza la pagina
+                        location.reload();
+                    }, 10000);
+                }else{
+                    console.log("************* error ************")
+                    console.log(data.error); // Imprime el mensaje de éxito en la consola
+
+                    // Mostrar el div
+                    errorDiv.style.display = "block";
+                    myDivErroresFormulario.innerText = data.error
+                
+                    setTimeout(() => {
+                        // despues de 5 segundo se actualiza la pagina
+                        location.reload();
+                    }, 20000);
+
+                }
+            }) // fin de (.then(data => {...)
+
+            
+        } // fin de condicion (else)
+
+
+        // colorea el boton Enviar-datos en verde
+        myButton2.style.backgroundColor = 'green';
+    }); // fin de (myButton2.addEventListener("click")
+</script>
+
+
+
+{% endblock  %}
+
+

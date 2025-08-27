@@ -1,0 +1,77 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Graficar el ACC {% endblock%}
+
+{% block content%}
+
+<main class="container py-5">
+     
+    {% if success  %}
+        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+            </symbol>
+        </svg>
+
+        <div class="alert alert-success d-flex align-items-center mt-3" role="alert">
+            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg>
+            <div>
+            {{success}}
+            </div>
+        </div>
+    {% endif %}
+
+
+    {% if gr_diagnosis%}
+
+
+        <div class=" container col-sm-12 mt-1 mb-0">
+            <a href="/accuracy">
+                <button type="button" class="btn btn-primary btn-sm col-2 ">Regresar</button>  
+            </a>
+        </div>
+
+        <div class=" container col-sm-12 mt-0 mb-0">
+            <section class="card card-body mb-4">
+                <div class="row">
+                
+                    <h1 class="display-1 text-center">Tabla de exactitud</h1>
+                        
+                    <div class="row">    
+                        <div class="col-sm text-center" >
+                            {{df_en_tabla_g | safe}}
+                        </div>                                       
+                    
+                        {% comment %} <div class="col-sm text-center" >                 
+                                <div style="text-align: center !important;">
+                                    <img src="data:image1/png;base64, {{ gr_diagnosis | safe}}" width="100%" height="40%">   
+                                </div>  
+                        </div>            {% endcomment %}
+                    </div>
+                    {% comment %} <p class="text-center">Total número de diagnosticado {{d_shape}} los cuales tenemos {{d_ccr}} pacientes con CCR y pacientes Sanos son {{d_sanos}}. Como se puede visualizar en la gráfica</p> {% endcomment %}
+                </div>  
+            </section>
+
+            <section class="card card-body mb-4">
+                <div class="row">
+                                    
+                    <div class="row">    
+                        {% comment %} <div class="col-sm text-center" >
+                            {{df_en_tabla_g | safe}}
+                        </div>                                        {% endcomment %}
+                    
+                        <div class="col-sm text-center" >                 
+                                <div style="text-align: center !important;">
+                                    <img src="data:image1/png;base64, {{ gr_diagnosis | safe}}" width="100%" height="40%">   
+                                </div>  
+                        </div>           
+                    </div>
+                    {% comment %} <p class="text-center">Total número de diagnosticado {{d_shape}} los cuales tenemos {{d_ccr}} pacientes con CCR y pacientes Sanos son {{d_sanos}}. Como se puede visualizar en la gráfica</p> {% endcomment %}
+                </div>  
+            </section>
+        </div>
+    {% endif %}
+
+        
+</main>
+{% endblock  %}

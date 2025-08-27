@@ -1,0 +1,62 @@
+{% extends 'app/base.html' %}
+
+{% block title %}  Home  {% endblock%}
+
+{% block content%}
+
+<main class="flex-shrink-0">
+    <header class="bg-dark py-0">
+        <div class="container px-5">
+            <div class="row gx-5 align-items-center justify-content-center">
+                <div class="col-lg-8 col-xl-7 col-xxl-6">
+                    <div class="my-5 text-center text-xl-start">
+                        <h1 class="display-5 fw-bolder text-white mb-2">Plataforma para el registro y procesamiento de datos obtenidos por una matriz de sensores de gases de óxidos metálicos para el análisis de muestras de aliento</h1>
+                        <p class="lead fw-normal text-white-50 mb-4">La cual tiene como objetivo analizar muestras de aliento y proporcionar información útil para fines de investigación en el area médica.</p>
+                        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
+                            <a class="btn btn-primary btn-lg px-4 me-sm-3" href="/signin/">Iniciar sesión</a>
+                            <a class="btn btn-outline-light btn-lg px-4" href="/signup/">Registrarse</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center"><img class="img-fluid rounded-3 my-5" src="https://i.ibb.co/h8wQWgS/resumen.jpg" alt="..." /></div>
+            </div>
+        </div>
+    </header>
+    <section class="py-5" id="features">
+        <div class="container px-5 my-5">
+            <div class="row gx-5">
+                <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">Funciones:</h2></div>
+                <div class="col-lg-8">
+                    <div class="row gx-5 row-cols-1 row-cols-md-2">
+                        <div class="col mb-5 h-100">
+                            <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-collection"></i></div>
+                            <h2 class="h5">Recolección de datos</h2>
+                            <p class="mb-0">Adquirir los datos generados apartir de las señales de los sensores de gases de óxidos metálicos para el análisis de muestras de aliento de manera segura y privada.</p>
+                        </div>
+                        <div class="col mb-5 h-100">
+                            <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-building"></i></div>
+                            <h2 class="h5">Visualización de datos en tiempo real</h2>
+                            <p class="mb-0">Permite al cliente monitoriar si los sensores estan funcionando correctamente. Los datos se presentan en un formato visual y fácil de entender, lo que facilita la toma de decisiones en tiempo real. </p>
+                        </div>
+                        <div class="col mb-5 h-100">
+                            <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-collection"></i></div>
+                            <h2 class="h5">Formulario de paciente</h2>
+                            <p class="mb-0">Es un documento para registrar y almacenar información detallada sobre un paciente. Sirve como una herramienta de comunicación entre los diferentes profesionales de la salud que atienden al paciente, lo que ayuda a garantizar una atención integral y coordinada. </p>
+                        </div>
+                        <div class="col mb-5 h-100">
+                            <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-building"></i></div>
+                            <h2 class="h5">Bases de datos</h2>
+                            <p class="mb-0">Todos los datos recolectados de los pacientes son encriptados, lo cual ofrece una mayor seguridad y privacidad de los datos cumplimiento con la normativa, integridad de los datos y mayor confianza del cliente. </p>
+                        </div>
+                        <div class="col mb-5 mb-md-0 h-100">
+                            <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-toggles2"></i></div>
+                            <h2 class="h5">Procesamiento de datos</h2>
+                            <p class="mb-0">Permiten al cliente interactuar con varios algoritmos de reconocimiento de patrones y machine learning, para analizar grandes cantidades de datos de manera eficiente y escalable.</p>
+                        </div>                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock  %}
